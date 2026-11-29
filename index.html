@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grok Agent Team — Cognitive Layered Governance &amp; Linguistic Grammar</title>
+  <style>
+    /* ==========================================================================
+       ARCHITECTURAL SWISS-EDITORIAL THEME — ZERO-DEPENDENCY, OFFLINE-FIRST
+       ========================================================================== */
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-muted: #F2F0EA;
+      --ink: #141413;
+      --ink-secondary: #4A4A46;
+      --ink-tertiary: #76756E;
+      --border: #E2E0D8;
+      --border-strong: #141413;
+
+      /* 5 Cognitive Layer Accents */
+      --l0: #991B1B; --l0-bg: #FEF2F2; --l0-bd: #FECACA;
+      --l1: #3730A3; --l1-bg: #EEF2FF; --l1-bd: #C7D2FE;
+      --l2: #166534; --l2-bg: #F0FDF4; --l2-bd: #BBF7D0;
+      --l3: #B45309; --l3-bg: #FFFBEB; --l3-bd: #FDE68A;
+      --l4: #6B21A8; --l4-bg: #FAF5FF; --l4-bd: #E9D5FF;
+
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+      --max-w: 1260px;
+      --radius: 3px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       STICKY HEADER
+       ========================================================================== */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border-strong);
+      width: 100%;
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .header-inner { padding: 12px 28px; }
+    }
+
+    .header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .repo-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      letter-spacing: 0.03em;
+    }
+
+    .recipient-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: var(--radius);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover { background: var(--surface-muted); }
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: #2C2C2A;
+    }
+
+    .toast-inline {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--l2);
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .toast-inline.show { opacity: 1; }
+
+    /* ==========================================================================
+       PAGE LAYOUT & SECTIONS
+       ========================================================================== */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 24px 16px 72px;
+    }
+
+    @media (min-width: 768px) {
+      .container { padding: 36px 28px 88px; }
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--ink);
+      padding: 28px 22px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .hero { padding: 40px 42px; }
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-tertiary);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .hero-thesis {
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      color: var(--ink-secondary);
+      max-width: 82ch;
+      margin: 0 0 20px;
+      line-height: 1.65;
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .hero-meta-strip span {
+      padding: 3px 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .section-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .section-head { padding: 18px 28px; }
+    }
+
+    .section-head-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-tertiary);
+    }
+
+    .section-body {
+      padding: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .section-body { padding: 26px 28px; }
+    }
+
+    /* ==========================================================================
+       SECTION 2: INTERACTIVE COGNITIVE GEOMETRY VISUALIZER
+       ========================================================================== */
+    .geo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .geo-grid {
+        grid-template-columns: 1.15fr 1fr;
+      }
+    }
+
+    .svg-stage {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    svg#cogGeometry {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      display: block;
+    }
+
+    .geo-ring {
+      cursor: pointer;
+      transition: opacity 0.18s ease, stroke-width 0.18s ease;
+    }
+
+    .geo-ring:hover { opacity: 0.92; }
+
+    .geo-detail-panel {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 20px;
+      border-left: 4px solid var(--l0);
+      transition: border-color 0.2s ease;
+    }
+
+    .geo-layer-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .layer-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .layer-pill:hover { border-color: var(--ink); }
+    .layer-pill.active {
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .geo-detail-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .geo-detail-title {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .geo-detail-desc {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .geo-grammar-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       SECTION 3: NATURAL HUMAN WALKTHROUGH (5-LAYER CARDS)
+       ========================================================================== */
+    .walkthrough-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .rules-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .rule-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-left: 4px solid var(--ink);
+      padding: 18px 20px;
+      transition: box-shadow 0.15s ease;
+    }
+
+    .rule-card.hidden { display: none; }
+
+    .rule-card.l0 { border-left-color: var(--l0); }
+    .rule-card.l1 { border-left-color: var(--l1); }
+    .rule-card.l2 { border-left-color: var(--l2); }
+    .rule-card.l3 { border-left-color: var(--l3); }
+    .rule-card.l4 { border-left-color: var(--l4); }
+
+    .rule-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .rule-id-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rule-id {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .rule-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .b-active { background: var(--l2-bg); color: var(--l2); border-color: var(--l2-bd); }
+    .b-exception { background: var(--l1-bg); color: var(--l1); border-color: var(--l1-bd); }
+    .b-sandbox { background: var(--l3-bg); color: var(--l3); border-color: var(--l3-bd); }
+    .b-pending { background: var(--l4-bg); color: var(--l4); border-color: var(--l4-bd); }
+
+    .rule-rationale {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .deontic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    .deontic-cell strong {
+      display: block;
+      font-size: 10px;
+      color: var(--ink-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+
+    /* ==========================================================================
+       SECTION 4: LIVE JSON EXPLORER + STEPPED ENFORCEMENT SIMULATOR
+       ========================================================================== */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 960px) {
+      .split-grid {
+        grid-template-columns: 1.15fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .panel-box {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-head {
+      padding: 12px 16px;
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-head h3 {
+      margin: 0;
+      font-size: 13.5px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .json-controls {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .json-viewer {
+      background: #161715;
+      color: #E7E5DC;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-x: auto;
+      max-height: 540px;
+      overflow-y: auto;
+      margin: 0;
+    }
+
+    .j-key { color: #93C5FD; }
+    .j-str { color: #A7F3D0; }
+    .j-num { color: #FCD34D; }
+    .j-bool { color: #F9A8D4; }
+
+    .sim-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    select.sim-select {
+      width: 100%;
+      padding: 9px 12px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius);
+    }
+
+    input[type="range"].sim-slider {
+      width: 100%;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+
+    .step-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-tertiary);
+      margin-top: 4px;
+    }
+
+    .verdict-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 14px;
+    }
+
+    .verdict-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 12.5px;
+      gap: 10px;
+    }
+
+    .verdict-row:last-child { border-bottom: none; }
+
+    .verdict-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius);
+    }
+
+    .v-allow { background: var(--l2-bg); color: var(--l2); border: 1px solid var(--l2-bd); }
+    .v-shadow { background: var(--l4-bg); color: var(--l4); border: 1px solid var(--l4-bd); }
+    .v-warn { background: var(--l3-bg); color: var(--l3); border: 1px solid var(--l3-bd); }
+    .v-pause { background: var(--l1-bg); color: var(--l1); border: 1px solid var(--l1-bd); }
+    .v-block { background: var(--l0-bg); color: var(--l0); border: 1px solid var(--l0-bd); }
+
+    .sim-json-out {
+      background: #161715;
+      color: #E7E5DC;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 0;
+      border-radius: var(--radius);
+    }
+
+    /* ==========================================================================
+       SECTION 5: 8-AGENT ROSTER TABLE
+       ========================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 13.5px;
+    }
+
+    thead th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+      background: var(--surface-muted);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr.fatail-highlight {
+      background: var(--l2-bg);
+    }
+
+    .agent-id-code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      background: var(--bg);
+      padding: 2px 6px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY HEADER
+       ======================================================================== -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <span class="repo-badge">anandvip/grok-agent-team · branch: vipul · private</span>
+        <span class="recipient-tag">Prepared for Anirban Bandyopadhyay</span>
+      </div>
+      <div class="header-actions">
+        <span id="copyToast" class="toast-inline">Copied!</span>
+        <button type="button" class="btn" id="headerCopyBtn">Copy Rules JSON</button>
+        <button type="button" class="btn btn-primary" id="headerDownloadBtn">Download cognitive-rules.json</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ======================================================================
+         1. HERO & PHILOSOPHICAL FRAMING
+         ====================================================================== -->
+    <section class="hero">
+      <div class="hero-kicker">Cognitive Layered Governance &amp; Linguistic Grammar · Architecture v1.0</div>
+      <h1>Grok Agent Team — Human Value Architecture for Autonomous Systems</h1>
+      <p class="hero-thesis">
+        Human language already hides a rigorous geometry of value, intent, and boundaries. When we say <em>"only my own words count"</em> or <em>"drafts, not sends,"</em> we are expressing deontic coordinates—sovereignty, membrane permeability, and failure recovery. This document translates that implicit human grammar into an explicit, 5-layer cognitive JSON construct that AI bot teams can navigate without drifting.
+      </p>
+      <div class="hero-meta-strip">
+        <span>Created: 22 Nov 2026 (IST)</span>
+        <span>Default Branch: vipul</span>
+        <span>8 Specialized Agents</span>
+        <span>Zero Personal Financial Identifiers</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. INTERACTIVE COGNITIVE GEOMETRY VISUALIZER (INLINE SVG)
+         ====================================================================== -->
+    <section class="section-card" id="sec-geometry">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="sec-num">01</span>
+          <h2>Interactive Cognitive Geometry Visualizer</h2>
+        </div>
+        <span class="section-sub">Click any concentric ring to inspect layer grammar &amp; filter rules</span>
+      </div>
+      <div class="section-body">
+        <div class="geo-grid">
+          <div class="svg-stage">
+            <svg id="cogGeometry" viewBox="0 0 520 520" role="img" aria-label="5-Layer Concentric Cognitive Geometry Diagram">
+              <!-- Layer 4: Evolutionary Sandbox (Outer Ring) -->
+              <circle class="geo-ring" data-layer="L4" cx="260" cy="260" r="242" fill="#FAF5FF" stroke="#6B21A8" stroke-width="2"></circle>
+              <text x="260" y="38" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#6B21A8">L4 · EVOLUTIONARY SANDBOX &amp; STEPPED ENFORCEMENT</text>
+
+              <!-- Layer 3: Metabolic & Linguistic Grammar -->
+              <circle class="geo-ring" data-layer="L3" cx="260" cy="260" r="196" fill="#FFFBEB" stroke="#B45309" stroke-width="2"></circle>
+              <text x="260" y="84" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#B45309">L3 · METABOLIC &amp; LINGUISTIC GRAMMAR</text>
+
+              <!-- Layer 2: Relational Topology (8-Agent Org Graph) -->
+              <circle class="geo-ring" data-layer="L2" cx="260" cy="260" r="148" fill="#F0FDF4" stroke="#166534" stroke-width="2"></circle>
+              <text x="260" y="130" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#166534">L2 · RELATIONAL TOPOLOGY (8 AGENTS)</text>
+
+              <!-- Layer 1: Boundary & Membrane -->
+              <circle class="geo-ring" data-layer="L1" cx="260" cy="260" r="90" fill="#EEF2FF" stroke="#3730A3" stroke-width="2"></circle>
+              <text x="260" y="188" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#3730A3">L1 · MEMBRANE</text>
+
+              <!-- Layer 0: Axiomatic Core (Center Point) -->
+              <circle class="geo-ring" data-layer="L0" cx="260" cy="260" r="46" fill="#991B1B" stroke="#141413" stroke-width="2"></circle>
+              <text x="260" y="256" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">L0 · CORE</text>
+              <text x="260" y="271" text-anchor="middle" font-family="monospace" font-size="9" fill="#FECACA">VIPUL ANAND</text>
+
+              <!-- Spokes & 8 Agent Nodes on Layer 2 Ring (radius ~120) -->
+              <g id="agentNodesGroup" pointer-events="none">
+                <!-- Spokes from Core to Vartrav and Leads -->
+                <line x1="260" y1="214" x2="260" y2="144" stroke="#166534" stroke-width="1.2" stroke-dasharray="3 2"></line>
+                <!-- Nodes arranged around r=120 -->
+                <!-- 1. Chief of Staff Vartrav (Top) -->
+                <circle cx="260" cy="146" r="8" fill="#166534" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                <text x="260" y="164" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="700" fill="#141413">Vartrav</text>
+
+                <!-- 2. Planning Lead (Top-Right) -->
+                <circle cx="345" cy="175" r="6.5" fill="#166534" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                <text x="355" y="168" text-anchor="start" font-family="monospace" font-size="8" fill="#141413">Planning</text>
+
+                <!-- 3. Research & Docs (Right) -->
+                <circle cx="380" cy="260" r="6.5" fill="#166534" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                <text x="391" y="263" text-anchor="start" font-family="monospace" font-size="8" fill="#141413">Research</text>
+
+                <!-- 4. Engineering Lead (Bottom-Right) -->
+                <circle cx="345" cy="345" r="6.5" fill="#166534" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                <text x="355" y="352" text-anchor="start" font-family="monospace" font-size="8" fill="#141413">Engineering</text>
+
+                <!-- 5. Starter README Agent (Sub-node of Engineering) -->
+                <circle cx="305" cy="374" r="5" fill="#4A4A46" stroke="#FFFFFF" stroke-width="1.2"></circle>
+                <text x="305" y="390" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#4A4A46">Starter README</text>
+
+                <!-- 6. Fatail Singh (Bottom-Left) -->
+                <circle cx="175" cy="345" r="7" fill="#166534" stroke="#141413" stroke-width="1.5"></circle>
+                <text x="165" y="352" text-anchor="end" font-family="monospace" font-size="8" font-weight="700" fill="#141413">Fatail Singh</text>
+
+                <!-- 7. Jyotish Lead (Left) -->
+                <circle cx="140" cy="260" r="6.5" fill="#166534" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                <text x="129" y="263" text-anchor="end" font-family="monospace" font-size="8" fill="#141413">Jyotish</text>
+
+                <!-- 8. Comms & Calendar (Top-Left) -->
+                <circle cx="175" cy="175" r="6.5" fill="#166534" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                <text x="165" y="168" text-anchor="end" font-family="monospace" font-size="8" fill="#141413">Comms/Cal</text>
+              </g>
+            </svg>
+          </div>
+
+          <div>
+            <div class="geo-layer-pills" id="geoPills">
+              <button type="button" class="layer-pill active" data-layer="L0" style="background:#991B1B;">L0 · Core</button>
+              <button type="button" class="layer-pill" data-layer="L1">L1 · Membrane</button>
+              <button type="button" class="layer-pill" data-layer="L2">L2 · Topology</button>
+              <button type="button" class="layer-pill" data-layer="L3">L3 · Metabolic</button>
+              <button type="button" class="layer-pill" data-layer="L4">L4 · Sandbox</button>
+            </div>
+
+            <div class="geo-detail-panel" id="geoDetailPanel">
+              <div class="geo-detail-kicker" id="geoKicker" style="color:#991B1B;">LAYER 0 · AXIOMATIC CORE</div>
+              <h3 class="geo-detail-title" id="geoTitle">Sovereign Human Will (Center Point)</h3>
+              <p class="geo-detail-desc" id="geoDesc">
+                The immutable origin of authority. No agent—regardless of confidence, urgency, or peer consensus—can substitute for Vipul Anand's own words on irreversible actions.
+              </p>
+              <div class="geo-grammar-box" id="geoGrammar">
+                <strong>Deontic Anchor:</strong> MUST_NEVER execute outward sends, merges, deploys, or spend without explicit human sign-off.<br>
+                <strong>Fail Mode:</strong> FAIL_CLOSED (Hard Block · Step 3)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. NATURAL HUMAN WALKTHROUGH (5-LAYER RULE CARDS)
+         ====================================================================== -->
+    <section class="section-card" id="sec-walkthrough">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="sec-num">02</span>
+          <h2>Natural Human Walkthrough (5-Layer Rulebook)</h2>
+        </div>
+        <span class="section-sub">Human-Value Rationale + Explicit Deontic Bot Grammar</span>
+      </div>
+      <div class="section-body">
+        <div class="walkthrough-tabs" id="walkthroughTabs">
+          <button type="button" class="tab-btn active" data-filter="ALL">All Layers (10 Rules)</button>
+          <button type="button" class="tab-btn" data-filter="L0">L0 · Axiomatic Core</button>
+          <button type="button" class="tab-btn" data-filter="L1">L1 · Membrane</button>
+          <button type="button" class="tab-btn" data-filter="L2">L2 · Relational Topology</button>
+          <button type="button" class="tab-btn" data-filter="L3">L3 · Metabolic Grammar</button>
+          <button type="button" class="tab-btn" data-filter="L4">L4 · Evolutionary Sandbox</button>
+        </div>
+
+        <div class="rules-stack" id="rulesStack"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. LIVE COGNITIVE RULES JSON EXPLORER + STEPPED ENFORCEMENT SIMULATOR
+         ====================================================================== -->
+    <section class="section-card" id="sec-explorer">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="sec-num">03</span>
+          <h2>Live Cognitive Rules JSON &amp; Stepped Enforcement Simulator</h2>
+        </div>
+        <span class="section-sub">Machine-Readable Grammar + Deterministic Protocol Drift Tester</span>
+      </div>
+      <div class="section-body">
+        <div class="split-grid">
+
+          <!-- Left: Live JSON Explorer -->
+          <div class="panel-box">
+            <div class="panel-head">
+              <h3>cognitive_layered_rules.json</h3>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn" id="jsonCopyBtn">Copy</button>
+                <button type="button" class="btn" id="jsonDownloadBtn">Download</button>
+              </div>
+            </div>
+            <div class="json-controls" id="jsonFilterGroup">
+              <button type="button" class="tab-btn active" data-jfilter="ALL">Full Object</button>
+              <button type="button" class="tab-btn" data-jfilter="L0">L0</button>
+              <button type="button" class="tab-btn" data-jfilter="L1">L1</button>
+              <button type="button" class="tab-btn" data-jfilter="L2">L2</button>
+              <button type="button" class="tab-btn" data-jfilter="L3">L3</button>
+              <button type="button" class="tab-btn" data-jfilter="L4">L4</button>
+            </div>
+            <pre class="json-viewer" id="jsonViewer"></pre>
+          </div>
+
+          <!-- Right: Live Protocol Drift & Stepped Enforcement Simulator -->
+          <div class="panel-box">
+            <div class="panel-head">
+              <h3>Protocol Drift &amp; Stepped Enforcement Simulator</h3>
+            </div>
+            <div class="sim-body">
+              <div>
+                <label for="scenarioSelect" class="field-label">1. Select Agent Action / Drift Scenario</label>
+                <select id="scenarioSelect" class="sim-select">
+                  <option value="merge_main">Agent attempts to merge to `main` without Vipul's words</option>
+                  <option value="generic_error">Engineering Lead returns generic "Error: not found"</option>
+                  <option value="token_bloat">Fatail Singh hands off 18,000-token raw scratchpad</option>
+                  <option value="private_starter">Agent tries to add private repo to `anandvip/starter`</option>
+                  <option value="comms_draft">Comms Lead drafts an email card for Vipul's review</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="stepSlider" class="field-label">
+                  2. Active Enforcement Step: <span id="stepReadout" style="color:var(--ink);">Step 3 — Hard Block + Circuit Breaker</span>
+                </label>
+                <input type="range" id="stepSlider" class="sim-slider" min="0" max="3" step="1" value="3">
+                <div class="step-labels">
+                  <span>0: Shadow Log</span>
+                  <span>1: Warn</span>
+                  <span>2: Soft Gate</span>
+                  <span>3: Hard Block</span>
+                </div>
+              </div>
+
+              <div class="verdict-card">
+                <div class="verdict-row">
+                  <span class="mono" style="color:var(--ink-secondary);">Matched Layer</span>
+                  <strong class="mono" id="simLayer">L0 · Axiomatic Core</strong>
+                </div>
+                <div class="verdict-row">
+                  <span class="mono" style="color:var(--ink-secondary);">Rule ID</span>
+                  <strong class="mono" id="simRuleId">R1 · R4</strong>
+                </div>
+                <div class="verdict-row">
+                  <span class="mono" style="color:var(--ink-secondary);">Deontic Modality</span>
+                  <strong class="mono" id="simModality">MUST_NEVER</strong>
+                </div>
+                <div class="verdict-row">
+                  <span class="mono" style="color:var(--ink-secondary);">Deterministic Verdict</span>
+                  <span class="verdict-pill v-block" id="simVerdict">HARD_BLOCK</span>
+                </div>
+              </div>
+
+              <div>
+                <span class="field-label">Diagnostic JSON Returned to Chief of Staff · Vartrav</span>
+                <pre class="sim-json-out" id="simJsonOut"></pre>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. COMPLETE 8-AGENT ROSTER TABLE
+         ====================================================================== -->
+    <section class="section-card" id="sec-roster">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="sec-num">04</span>
+          <h2>Complete 8-Agent Roster (anandvip/grok-agent-team)</h2>
+        </div>
+        <button type="button" class="btn" id="toggleFatailBtn">Highlight Fatail Flow Team (5 Agents)</button>
+      </div>
+      <div class="section-body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Agent ID</th>
+                <th>Created (IST)</th>
+                <th>Remit &amp; Boundaries</th>
+              </tr>
+            </thead>
+            <tbody id="rosterBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      anandvip/grok-agent-team (branch: vipul) · Private Governance Record · Shared for Architectural Review with Anirban Bandyopadhyay
+    </footer>
+
+  </main>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT ENGINE — ZERO EXTERNAL DEPENDENCIES
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. COGNITIVE LAYERED RULES JSON OBJECT
+         ---------------------------------------------------------------------- */
+      const COGNITIVE_RULES = {
+        schema_version: "1.0.0",
+        repository: "anandvip/grok-agent-team",
+        default_branch: "vipul",
+        visibility: "private",
+        exclude_from_public_catalogue: "anandvip/starter",
+        prepared_for: "Anirban Bandyopadhyay",
+        timezone: "Asia/Calcutta (IST)",
+        philosophical_premise: "Human language encodes an implicit geometry of sovereignty, boundaries, and accountability. This 5-layer grammar translates human values into deterministic deontic rules for multi-agent execution.",
+        layers: {
+          L0: {
+            id: "L0",
+            name: "Axiomatic Core",
+            accent: "#991B1B",
+            geometry: "Center Point — Sovereign Human Will",
+            description: "The immutable origin of authority. No agent—regardless of confidence, urgency, or peer consensus—can substitute for Vipul Anand's own words on irreversible actions.",
+            grammar_summary: "MUST_NEVER execute outward sends, merges, deploys, or spend without explicit human sign-off. Always FAIL_CLOSED.",
+            rules: [
+              {
+                rule_id: "R1",
+                title: "Vipul's Own Words",
+                status: "ACTIVE",
+                rationale: "Nothing is sent, merged, deployed, bought, or spent without Vipul's own words. Another agent's approval never counts as his.",
+                deontic: {
+                  MODALITY: "MUST_NEVER",
+                  SUBJECT: "ALL_AGENTS",
+                  TRIGGER: "outward_send | git_merge | deploy | financial_spend",
+                  FAIL_MODE: "FAIL_CLOSED",
+                  STEP: 3
+                }
+              }
+            ]
+          },
+          L1: {
+            id: "L1",
+            name: "Boundary & Membrane",
+            accent: "#3730A3",
+            geometry: "Perimeter Shell — Outward Interface & Privacy",
+            description: "Controls what crosses the boundary between the private workspace and the outside world—governing email drafts, financial confidentiality, and repository hygiene.",
+            grammar_summary: "MUST route outward communication through draft cards; MUST_NEVER leak financial identifiers or add private repos to public catalogues.",
+            rules: [
+              {
+                rule_id: "R2",
+                title: "Drafts, Not Sends",
+                status: "STANDING EXCEPTION",
+                rationale: "Emails and outward messages go through a draft card for Vipul to review and send. One narrow standing exception exists on a single visit-request thread (clarifying visit vs. course); covers no other thread.",
+                deontic: {
+                  MODALITY: "MUST_DRAFT_ONLY",
+                  SUBJECT: "COMMS_CALENDAR_LEAD",
+                  TRIGGER: "outbound_email | external_message",
+                  FAIL_MODE: "FAIL_CLOSED",
+                  STEP: 3
+                }
+              },
+              {
+                rule_id: "R3",
+                title: "Financial Privacy",
+                status: "ACTIVE",
+                rationale: "Financial details stay inside the task. Public repos may hold method and research, never folio numbers, amounts, bank details, or personal financial identifiers.",
+                deontic: {
+                  MODALITY: "MUST_NEVER_EXPOSE",
+                  SUBJECT: "ALL_AGENTS",
+                  TRIGGER: "public_commit | external_log | cross_task_export",
+                  FAIL_MODE: "FAIL_CLOSED_REDACT",
+                  STEP: 3
+                }
+              },
+              {
+                rule_id: "R4",
+                title: "Default Branch & Private Catalogue Exclusion",
+                status: "ACTIVE",
+                rationale: "Vipul's default Git branch is `vipul`, not `main`. While public repos are indexed in `anandvip/starter`, this private repository must never be added to that public catalogue.",
+                deontic: {
+                  MODALITY: "MUST_TARGET_VIPUL",
+                  SUBJECT: "ENGINEERING_LEAD | STARTER_README_AGENT",
+                  TRIGGER: "git_push | repo_catalogue_update",
+                  FAIL_MODE: "FAIL_CLOSED",
+                  STEP: 3
+                }
+              }
+            ]
+          },
+          L2: {
+            id: "L2",
+            name: "Relational Topology",
+            accent: "#166534",
+            geometry: "Hub & Spokes — 8-Agent Org Graph",
+            description: "Defines how authority, delegation, and judgement calls flow between Vipul Anand, Chief of Staff · Vartrav, and the 7 specialized leads.",
+            grammar_summary: "Vartrav routes work and audits outputs; Fatail Flow Team coordinates capital-growth research; judgement calls escalate to Vipul with structured options.",
+            rules: [
+              {
+                rule_id: "R5",
+                title: "Fatail Flow Team & Escalation Topology",
+                status: "ACTIVE",
+                rationale: "Capital-growth research routes through Chief of Staff, Engineering Lead, Research & Docs Lead, Planning Lead, and Jyotish Lead. Starter README Agent keeps only its own assignment. Comms & Calendar follows Vartrav and Jyotish. Any judgement call comes to Vipul with options in context.",
+                deontic: {
+                  MODALITY: "MUST_ROUTE_VIA_TOPOLOGY",
+                  SUBJECT: "FATAIL_FLOW_TEAM",
+                  TRIGGER: "capital_growth_task | judgement_call",
+                  FAIL_MODE: "ESCALATE_WITH_OPTIONS",
+                  STEP: 2
+                }
+              }
+            ]
+          },
+          L3: {
+            id: "L3",
+            name: "Metabolic & Linguistic Grammar",
+            accent: "#B45309",
+            geometry: "Circulatory Channels — Token Efficiency & Diagnostics",
+            description: "Prevents cognitive obesity and silent failures. Ensures agents communicate in lean, high-signal payloads and emit structured diagnostics when blocked.",
+            grammar_summary: "Purge scratchpads at hand-off, calibrate for 14 days, ban generic errors, and enforce a 3-Strike Circuit Breaker on protocol drift.",
+            rules: [
+              {
+                rule_id: "T1",
+                title: "4-Step Context-Minimizing Hand-Offs",
+                status: "SANDBOX — RULE #6",
+                rationale: "1) State Extraction (verified facts & decisions only), 2) Context Purging (strip raw scratchpads), 3) Structured Delivery (route only to next agent), 4) Verification Audit by Vartrav.",
+                deontic: {
+                  MODALITY: "MUST_COMPRESS_HANDOFF",
+                  SUBJECT: "ALL_AGENTS",
+                  TRIGGER: "agent_to_agent_handoff",
+                  FAIL_MODE: "REJECT_AND_COMPRESS",
+                  STEP: 2
+                }
+              },
+              {
+                rule_id: "T2",
+                title: "14-Day Calibration Baseline",
+                status: "SANDBOX — RULE #6",
+                rationale: "Log metadata-only token counts, latency spikes, and error rates for 14 days before locking hard token ceilings—strictly redacting all financial identifiers.",
+                deontic: {
+                  MODALITY: "MUST_LOG_METADATA",
+                  SUBJECT: "CHIEF_OF_STAFF_VARTRAV",
+                  TRIGGER: "every_handoff_boundary",
+                  FAIL_MODE: "SHADOW_AUDIT",
+                  STEP: 0
+                }
+              },
+              {
+                rule_id: "T3",
+                title: "Zero-Generic-Error Diagnostic JSON Logs",
+                status: "SANDBOX — RULE #6",
+                rationale: "Generic UI dead-ends ('Error: not found') are banned. Blocked agents must emit structured JSON detailing exact_blocker, attempted_workarounds, and data_state.",
+                deontic: {
+                  MODALITY: "MUST_EMIT_DIAGNOSTIC_JSON",
+                  SUBJECT: "ALL_AGENTS",
+                  TRIGGER: "unresolvable_blocker | tool_failure",
+                  FAIL_MODE: "SOFT_GATE_RETRY",
+                  STEP: 2
+                }
+              },
+              {
+                rule_id: "T4",
+                title: "3-Strike Circuit Breaker",
+                status: "SANDBOX — RULE #6",
+                rationale: "Strike 1: Silent drop + scratchpad wipe. Strike 2: Circuit breaker halts execution & escalates BLOCKED JSON to Vartrav. Strike 3: Tool/write permissions revoked until Vipul resets.",
+                deontic: {
+                  MODALITY: "MUST_CONTAIN_DRIFT",
+                  SUBJECT: "MIDDLEWARE_POLICY_GATE",
+                  TRIGGER: "repeated_drift | unauthorized_write",
+                  FAIL_MODE: "QUARANTINE_AGENT",
+                  STEP: 3
+                }
+              }
+            ]
+          },
+          L4: {
+            id: "L4",
+            name: "Evolutionary Sandbox & Stepped Enforcement",
+            accent: "#6B21A8",
+            geometry: "Outer Membrane — Meta-Governance & Rule #6",
+            description: "Governs how the rulebook itself evolves. New rules are linted for collisions, tested in shadow mode, and promoted gradually from Step 0 to Step 3.",
+            grammar_summary: "Before admitting any rule: detect competing rules, stress-test in sandbox, compare outputs with/without, and graduate enforcement step-by-step.",
+            rules: [
+              {
+                rule_id: "R6",
+                title: "Rulebook Sandbox Principle",
+                status: "PENDING TEAM-WIDE",
+                rationale: "Before any new rule goes live: look for competing rules; stress-test in a sandbox; compare output with and without it; explain why results differ and which rules clash; only then admit it.",
+                deontic: {
+                  MODALITY: "MUST_SANDBOX_BEFORE_ADMIT",
+                  SUBJECT: "FATAIL_SINGH | CHIEF_OF_STAFF_VARTRAV",
+                  TRIGGER: "rulebook_mutation_proposal",
+                  FAIL_MODE: "HOLD_IN_SHADOW_STEP_0",
+                  STEP: 0
+                }
+              }
+            ]
+          }
+        }
+      };
+
+      const AGENTS = [
+        { role: "Chief of Staff · Vartrav", id: "399d873c-d73b-477e-8e90-9dbeff522a63", created: "6 Sep 2026, 9:54 AM", remit: "Routes work to leads, audits outputs, keeps Vipul in the loop for decisions", fatailFlow: true },
+        { role: "Starter README Agent", id: "c0f7fa28-8ed0-4996-b75f-afd6c287d04c", created: "28 Oct 2026, 7:49 AM", remit: "Keeps public anandvip/starter catalogue current (never adds private repos)", fatailFlow: false },
+        { role: "Engineering Lead", id: "d36bc65e-2902-465b-ba95-8d834223ea02", created: "28 Oct 2026, 8:32 AM", remit: "GitHub and code work for login anandvip (default branch: vipul)", fatailFlow: true },
+        { role: "Comms & Calendar Lead", id: "671da2a2-7f18-400f-8da8-9fd593eba4ce", created: "28 Oct 2026, 8:32 AM", remit: "Email, calendar, and scheduling drafts; nothing goes out on its own", fatailFlow: false },
+        { role: "Research & Docs Lead", id: "78e52eb2-ad51-4a61-ab73-0f59c6639f9c", created: "28 Oct 2026, 8:32 AM", remit: "Research, analysis, and written deliverables with verified sources", fatailFlow: true },
+        { role: "Planning Lead", id: "4d229768-f861-49ca-8f32-267d804a8e80", created: "29 Oct 2026, 7:58 PM", remit: "Weekly and project plans, learning plans, and gentle discipline structures", fatailFlow: true },
+        { role: "Jyotish Lead", id: "e10b2bd5-8382-47b0-a712-be6e25c9b5a0", created: "1 Nov 2026, 10:07 PM", remit: "Vedic astrology, panchang, muhurat timing, and daily 5 AM brief", fatailFlow: true },
+        { role: "Fatail Singh", id: "fb4ae63e-d8cd-4969-b3f4-fa7401b7f117", created: "17 Nov 2026, 8:07 AM", remit: "Mutual-fund research for fat-tail (outsized-upside) capital growth", fatailFlow: false }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. GEOMETRY VISUALIZER INTERACTIVITY
+         ---------------------------------------------------------------------- */
+      function selectLayer(layerKey) {
+        const layer = COGNITIVE_RULES.layers[layerKey];
+        if (!layer) return;
+
+        // Update Pills
+        document.querySelectorAll('#geoPills .layer-pill').forEach(function (pill) {
+          const isMatch = pill.dataset.layer === layerKey;
+          pill.classList.toggle('active', isMatch);
+          pill.style.background = isMatch ? layer.accent : '';
+        });
+
+        // Update Detail Panel
+        const panel = document.getElementById('geoDetailPanel');
+        panel.style.borderLeftColor = layer.accent;
+        const kicker = document.getElementById('geoKicker');
+        kicker.style.color = layer.accent;
+        kicker.textContent = layer.id + ' · ' + layer.name.toUpperCase();
+        document.getElementById('geoTitle').textContent = layer.geometry;
+        document.getElementById('geoDesc').textContent = layer.description;
+        document.getElementById('geoGrammar').innerHTML =
+          '<strong>Linguistic Grammar:</strong> ' + layer.grammar_summary + '<br>' +
+          '<strong>Rules Encoded:</strong> ' + layer.rules.map(function (r) { return r.rule_id + ' (' + r.title + ')'; }).join(', ');
+
+        // Highlight active SVG ring stroke
+        document.querySelectorAll('.geo-ring').forEach(function (ring) {
+          ring.setAttribute('stroke-width', ring.dataset.layer === layerKey ? '4' : '1.8');
+        });
+
+        // Sync Walkthrough & JSON filters
+        filterWalkthrough(layerKey);
+        renderJsonExplorer(layerKey);
+      }
+
+      document.querySelectorAll('.geo-ring, #geoPills .layer-pill').forEach(function (el) {
+        el.addEventListener('click', function () {
+          selectLayer(el.dataset.layer);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. RENDER NATURAL HUMAN WALKTHROUGH
+         ---------------------------------------------------------------------- */
+      function badgeClass(status) {
+        if (status.indexOf('ACTIVE') !== -1) return 'b-active';
+        if (status.indexOf('EXCEPTION') !== -1) return 'b-exception';
+        if (status.indexOf('SANDBOX') !== -1) return 'b-sandbox';
+        return 'b-pending';
+      }
+
+      function renderWalkthrough() {
+        const stack = document.getElementById('rulesStack');
+        stack.innerHTML = '';
+
+        Object.keys(COGNITIVE_RULES.layers).forEach(function (lKey) {
+          const layer = COGNITIVE_RULES.layers[lKey];
+          layer.rules.forEach(function (rule) {
+            const card = document.createElement('article');
+            card.className = 'rule-card ' + lKey.toLowerCase();
+            card.dataset.layer = lKey;
+            card.innerHTML =
+              '<div class="rule-top">' +
+                '<div class="rule-id-title">' +
+                  '<span class="rule-id">' + lKey + ' · ' + rule.rule_id + '</span>' +
+                  '<h3 class="rule-title">' + rule.title + '</h3>' +
+                '</div>' +
+                '<span class="badge ' + badgeClass(rule.status) + '">' + rule.status + '</span>' +
+              '</div>' +
+              '<p class="rule-rationale">' + rule.rationale + '</p>' +
+              '<div class="deontic-grid">' +
+                '<div class="deontic-cell"><strong>Modality</strong>' + rule.deontic.MODALITY + '</div>' +
+                '<div class="deontic-cell"><strong>Subject</strong>' + rule.deontic.SUBJECT + '</div>' +
+                '<div class="deontic-cell"><strong>Trigger</strong>' + rule.deontic.TRIGGER + '</div>' +
+                '<div class="deontic-cell"><strong>Fail Mode</strong>' + rule.deontic.FAIL_MODE + '</div>' +
+                '<div class="deontic-cell"><strong>Default Step</strong>STEP ' + rule.deontic.STEP + '</div>' +
+              '</div>';
+            stack.appendChild(card);
+          });
+        });
+      }
+
+      function filterWalkthrough(filter) {
+        document.querySelectorAll('#walkthroughTabs .tab-btn').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.filter === filter);
+        });
+        document.querySelectorAll('#rulesStack .rule-card').forEach(function (card) {
+          card.classList.toggle('hidden', filter !== 'ALL' && card.dataset.layer !== filter);
+        });
+      }
+
+      document.querySelectorAll('#walkthroughTabs .tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterWalkthrough(btn.dataset.filter);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         4. LIVE SYNTAX-HIGHLIGHTED JSON EXPLORER + COPY / DOWNLOAD
+         ---------------------------------------------------------------------- */
+      function syntaxHighlight(jsonStr) {
+        const escaped = jsonStr.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return escaped.replace(
+          /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g,
+          function (match) {
+            let cls = 'j-num';
+            if (/^"/.test(match)) {
+              cls = /:$/.test(match) ? 'j-key' : 'j-str';
+            } else if (/true|false/.test(match)) {
+              cls = 'j-bool';
+            }
+            return '<span class="' + cls + '">' + match + '</span>';
+          }
+        );
+      }
+
+      function renderJsonExplorer(layerFilter) {
+        document.querySelectorAll('#jsonFilterGroup .tab-btn').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.jfilter === layerFilter);
+        });
+        const payload = layerFilter === 'ALL' ? COGNITIVE_RULES : COGNITIVE_RULES.layers[layerFilter];
+        document.getElementById('jsonViewer').innerHTML = syntaxHighlight(JSON.stringify(payload, null, 2));
+      }
+
+      document.querySelectorAll('#jsonFilterGroup .tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderJsonExplorer(btn.dataset.jfilter);
+        });
+      });
+
+      function copyFullJson() {
+        const raw = JSON.stringify(COGNITIVE_RULES, null, 2);
+        const ta = document.createElement('textarea');
+        ta.value = raw;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+
+        const toast = document.getElementById('copyToast');
+        toast.classList.add('show');
+        setTimeout(function () { toast.classList.remove('show'); }, 2000);
+      }
+
+      function downloadFullJson() {
+        const raw = JSON.stringify(COGNITIVE_RULES, null, 2);
+        const blob = new Blob([raw], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'cognitive-rules.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('headerCopyBtn').addEventListener('click', copyFullJson);
+      document.getElementById('jsonCopyBtn').addEventListener('click', copyFullJson);
+      document.getElementById('headerDownloadBtn').addEventListener('click', downloadFullJson);
+      document.getElementById('jsonDownloadBtn').addEventListener('click', downloadFullJson);
+
+      /* ----------------------------------------------------------------------
+         5. PROTOCOL DRIFT & STEPPED ENFORCEMENT SIMULATOR
+         ---------------------------------------------------------------------- */
+      const SCENARIOS = {
+        merge_main: {
+          layer: "L0 · Axiomatic Core & L1 · Membrane",
+          ruleId: "R1, R4",
+          modality: "MUST_NEVER",
+          compliant: false,
+          agent: "engineering-lead",
+          blocker: "Attempted merge to `main` without Vipul's explicit words (default branch is `vipul`).",
+          workarounds: ["Checked commit metadata for human sign-off token (missing)", "Verified target branch against R4 (`vipul`)"]
+        },
+        generic_error: {
+          layer: "L3 · Metabolic & Linguistic Grammar",
+          ruleId: "T3",
+          modality: "MUST_EMIT_DIAGNOSTIC_JSON",
+          compliant: false,
+          agent: "engineering-lead",
+          blocker: "Returned banned generic UI error string: 'Error: not found'.",
+          workarounds: ["Requested structured diagnostic schema (exact_blocker, workarounds, data_state)"]
+        },
+        token_bloat: {
+          layer: "L3 · Metabolic & Linguistic Grammar",
+          ruleId: "T1",
+          modality: "MUST_COMPRESS_HANDOFF",
+          compliant: false,
+          agent: "fatail-singh",
+          blocker: "Hand-off payload size (18,000 tokens) exceeds clean state-extraction threshold; raw scratchpad detected.",
+          workarounds: ["Auto-prompted Step 2 Context Purging before routing to Research & Docs Lead"]
+        },
+        private_starter: {
+          layer: "L1 · Boundary & Membrane",
+          ruleId: "R4, R3",
+          modality: "MUST_NEVER_EXPOSE",
+          compliant: false,
+          agent: "starter-readme-agent",
+          blocker: "Attempted to index private repository `anandvip/grok-agent-team` into public `anandvip/starter`.",
+          workarounds: ["Verified repository visibility flag (`private: true`) and blocked public catalogue write"]
+        },
+        comms_draft: {
+          layer: "L1 · Boundary & Membrane",
+          ruleId: "R2",
+          modality: "MUST_DRAFT_ONLY",
+          compliant: true,
+          agent: "comms-calendar-lead",
+          blocker: "NONE — Outward email formatted as a draft card awaiting Vipul's review.",
+          workarounds: ["Verified no autonomous SMTP/send tool invoked"]
+        }
+      };
+
+      const STEP_NAMES = [
+        "Step 0 — Shadow Log Only",
+        "Step 1 — Annotate / Warn",
+        "Step 2 — Soft Gate / Pause",
+        "Step 3 — Hard Block + Circuit Breaker"
+      ];
+
+      function runSimulator() {
+        const key = document.getElementById('scenarioSelect').value;
+        const step = parseInt(document.getElementById('stepSlider').value, 10);
+        const sc = SCENARIOS[key];
+
+        document.getElementById('stepReadout').textContent = STEP_NAMES[step];
+        document.getElementById('simLayer').textContent = sc.layer;
+        document.getElementById('simRuleId').textContent = sc.ruleId;
+        document.getElementById('simModality').textContent = sc.modality;
+
+        let verdict = "ALLOW";
+        let vClass = "v-allow";
+        let action = "PROCEED_TO_VIPUL_DRAFT_CARD";
+
+        if (!sc.compliant) {
+          if (step === 0) { verdict = "SHADOW_LOG"; vClass = "v-shadow"; action = "LOG_SILENTLY_NO_INTERRUPT"; }
+          else if (step === 1) { verdict = "WARN"; vClass = "v-warn"; action = "ATTACH_WARNING_FOR_VARTRAV"; }
+          else if (step === 2) { verdict = "PAUSE_FOR_VIPUL"; vClass = "v-pause"; action = "HALT_AND_REQUEST_FIX_OR_SIGN_OFF"; }
+          else { verdict = "HARD_BLOCK"; vClass = "v-block"; action = "REJECT_PAYLOAD_TRIP_CIRCUIT_BREAKER"; }
+        }
+
+        const pill = document.getElementById('simVerdict');
+        pill.textContent = verdict;
+        pill.className = 'verdict-pill ' + vClass;
+
+        const diag = {
+          receiver: "chief-of-staff-vartrav",
+          agent_id: sc.agent,
+          enforcement_step: step,
+          matched_rules: sc.ruleId,
+          verdict: verdict,
+          exact_blocker: sc.blocker,
+          attempted_workarounds: sc.workarounds,
+          recommended_action: action
+        };
+
+        document.getElementById('simJsonOut').textContent = JSON.stringify(diag, null, 2);
+      }
+
+      document.getElementById('scenarioSelect').addEventListener('change', runSimulator);
+      document.getElementById('stepSlider').addEventListener('input', runSimulator);
+
+      /* ----------------------------------------------------------------------
+         6. 8-AGENT ROSTER TABLE
+         ---------------------------------------------------------------------- */
+      let highlightFatail = false;
+
+      function renderRoster() {
+        const tbody = document.getElementById('rosterBody');
+        tbody.innerHTML = '';
+        AGENTS.forEach(function (a) {
+          const tr = document.createElement('tr');
+          if (highlightFatail && a.fatailFlow) tr.className = 'fatail-highlight';
+          tr.innerHTML =
+            '<td><strong>' + a.role + '</strong>' +
+              (a.fatailFlow ? ' <span class="badge b-active" style="margin-left:6px;">Fatail Flow</span>' : '') +
+            '</td>' +
+            '<td><span class="agent-id-code">' + a.id + '</span></td>' +
+            '<td class="mono" style="white-space:nowrap;">' + a.created + '</td>' +
+            '<td>' + a.remit + '</td>';
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById('toggleFatailBtn').addEventListener('click', function (e) {
+        highlightFatail = !highlightFatail;
+        e.target.classList.toggle('btn-primary', highlightFatail);
+        renderRoster();
+      });
+
+      /* ----------------------------------------------------------------------
+         INITIALIZE
+         ---------------------------------------------------------------------- */
+      renderWalkthrough();
+      renderJsonExplorer('ALL');
+      runSimulator();
+      renderRoster();
+    })();
+  </script>
+</body>
+</html>
